@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Flor para otra Flor - De parte de yio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #fff8e1, #ffecb3);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #5d4037;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flower-decoration {
+            position: absolute;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .flower-1 {
+            top: -50px;
+            right: -30px;
+            font-size: 150px;
+            transform: rotate(25deg);
+            color: #ffd54f;
+        }
+        
+        .flower-2 {
+            bottom: -40px;
+            left: -30px;
+            font-size: 120px;
+            transform: rotate(-15deg);
+            color: #ffb300;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            color: #ffb300;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #5d4037;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .message-container {
+            background-color: #fffde7;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ffd54f;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-style: italic;
+            font-weight: bold;
+            color: #ffb300;
+            font-size: 1.3rem;
+        }
+        
+        .flower-gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+            gap: 20px;
+        }
+        
+        .flower-item {
+            text-align: center;
+            margin: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, #fff9c4, #ffecb3);
+            width: 180px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flower-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .flower-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #ffb300;
+            transition: all 0.3s;
+        }
+        
+        .flower-item:hover .flower-icon {
+            color: #f57c00;
+        }
+        
+        .flower-name {
+            font-weight: 600;
+            color: #5d4037;
+            font-size: 1.2rem;
+        }
+        
+        .flower-description {
+            font-size: 0.9rem;
+            color: #8d6e63;
+            margin-top: 8px;
+            display: none;
+        }
+        
+        .interactive-section {
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        button {
+            background: linear-gradient(to right, #ffb300, #ffa000);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+        
+        button:hover {
+            background: linear-gradient(to right, #ffa000, #ff8f00);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hidden-message {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(to right, #fff9c4, #ffecb3);
+            border-radius: 15px;
+            animation: fadeIn 1s;
+            border: 2px dashed #ffb300;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #8d6e63;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .special-flower-display {
+            text-align: center;
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flower-bouquet {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .bouquet-message {
+            font-size: 1.2rem;
+            color: #5d4037;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .flower-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flower-item {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .flower-bouquet {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flower-decoration flower-1">🌼</div>
+        <div class="flower-decoration flower-2">🌻</div>
+        
+        <div class="header">
+            <h1>Regalito de mi para tu</h1>
+            <p class="subtitle">Feliz 4 mesesitos mi amorcito te amo mucho 💗💖💗</p>
+        </div>
+        
+        <div class="message-container">
+            <p class="message">
+                A veces la vida no nos entrega exactamente lo que esperamos. Pero vos llegaste a mi vida cuando menos lo esperaba y sos exactamente lo que necesitaba y necesito en mi vida. Te amo mui muchisimo demasiadoo💗💖💗.
+                <br><br>
+                Aveces no prodre darte lo que queres o lo que te gusta, trato de hacerlo y de hacerlo para tu, aunque no siempre salga como quiero o capaz no es lo que esperas de io, pero que eso no indique que nooo lo haga con todo mi amor, como esto, que espero te guste...
+                <br><br>
+                La verda hoy 17 de marzo, en nuestro 4to mes no quisiera estar tan lejos de vos, ni ayer quize ni mañana voy a querer, pero si pudiera estar siempre con tu, lo estaria, espero que me permitas siendo tu novio, te amo muchisimo mi vida, gracias por todo lo que haces e hiciste por mi, te amo con todo mi corazon y mi ser💗💖💗.
+            </p>
+            <div class="signature">- De parte de tu chinito</div>
+        </div>
+        
+        <div class="flower-gallery">
+            <div class="flower-item" onclick="showFlowers('margarita')">
+                <i class="flower-icon fas fa-leaf"></i>
+                <div class="flower-name">Margarita</div>
+                <div class="flower-description">Las margaritas simbolizan la inocencia y la pureza, como la pureza de tu cosarom. Hace click.</div>
+            </div>
+            <div class="flower-item" onclick="showFlowers('girasol')">
+                <i class="flower-icon fas fa-sun"></i>
+                <div class="flower-name">Girasol</div>
+                <div class="flower-description">Los girasoles representan la admiracion y la felicidad, admiracion que siento por tu y la felicidad que me das . Hace click.</div>
+            </div>
+            <div class="flower-item" onclick="showFlowers('ramo')">
+                <i class="flower-icon fas fa-gift"></i>
+                <div class="flower-name">Ramo Especial</div>
+                <div class="flower-description">Un ramo mezclado que me gustaria darte o un ramo de girasoles que se que te gustan💗💖💗. Hace click.</div>
+            </div>
+        </div>
+        
+        <div class="special-flower-display" id="flowerDisplay">
+            <p id="defaultMessage">Hace click en los cozos de arriba💕.</p>
+        </div>
+        
+        <div class="interactive-section">
+            <button id="showMessageBtn">Hace click.</button>
+            <div id="hiddenMessage" class="hidden-message">
+                <p>Sos la mejor novia del mundo mailov, nunca lo dudes y tampoco de lo increible y maravillosa novia que sos te amo muchisimo mi vida, gracias por todo mi amor💕💗💖💗💕.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Con todo mi amor que te tengoo hermosa de mi vida💗💖💗.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const showMessageBtn = document.getElementById('showMessageBtn');
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            
+            showMessageBtn.addEventListener('click', function() {
+                if (hiddenMessage.style.display === 'block') {
+                    hiddenMessage.style.display = 'none';
+                    showMessageBtn.textContent = 'Haz clic para un mensaje especial';
+                } else {
+                    hiddenMessage.style.display = 'block';
+                    showMessageBtn.textContent = 'Ocultar mensaje';
+                }
+            });
+            
+            
+    
+            const flowerItems = document.querySelectorAll('.flower-item');
+            flowerItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    const description = this.querySelector('.flower-description');
+                    description.style.display = 'block';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    const description = this.querySelector('.flower-description');
+                    description.style.display = 'none';
+                });
+            });
+            
+            
+            function createPetal() {
+                const petal = document.createElement('div');
+                petal.innerHTML = '🌻';
+                petal.style.position = 'fixed';
+                petal.style.top = '-50px';
+                petal.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                petal.style.left = Math.random() * window.innerWidth + 'px';
+                petal.style.opacity = Math.random() * 0.5 + 0.3;
+                petal.style.pointerEvents = 'none';
+                petal.style.zIndex = '9999';
+                document.body.appendChild(petal);
+                
+                const animationDuration = Math.random() * 5 + 5;
+                
+                petal.animate([
+                    { transform: `translate(0, 0) rotate(0deg)` },
+                    { transform: `translate(${Math.random() * 100 - 50}px, ${window.innerHeight}px) rotate(${Math.random() * 360}deg)` }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.4, 0.0, 0.2, 1)'
+                });
+                
+                setTimeout(() => {
+                    document.body.removeChild(petal);
+                }, animationDuration * 1000);
+            }
+            
+            
+            setInterval(createPetal, 500);
+        });
+        
+        function showFlowers(type) {
+            const display = document.getElementById('flowerDisplay');
+            display.innerHTML = '';
+            
+            let flowerHTML = '';
+            let message = '';
+            
+            switch(type) {
+                case 'margarita':
+                    flowerHTML = '<div class="flower-bouquet">🌼🌼🌼<br>🌼🌼🌼<br>🌼🌼🌼</div>';
+                    message = 'Un "ramo virtualito" de margaritas porque te lo mereces hermoza.';
+                    break;
+                case 'girasol':
+                    flowerHTML = '<div class="flower-bouquet">🌻🌻🌻<br>🌻🌻🌻<br>🌻🌻🌻</div>';
+                    message = 'Un "ramo virtualito" de girasoles que se que te gustan mailov y te lo mereces .';
+                    break;
+                case 'ramo':
+                    flowerHTML = '<div class="flower-bouquet">💐<br>🌼🌺<br>🌸🌻🌷</div>';
+                    message = 'Un "ramo virtualito" de flores en general que ojala poder darte todos los que quieras💗💖💗 .';
+                    break;
+            }
+            
+            display.innerHTML = flowerHTML + '<p class="bouquet-message">' + message + '</p>';
+            
+            
+            createConfetti();
+        }
+        
+        function createConfetti() {
+            const colors = ['#ffb300', '#ffd54f', '#ffecb3', '#fff9c4'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = ['🌸', '🌼', '🌻', '💐', '🌺', '🌷'][Math.floor(Math.random() * 6)];
+                confetti.style.position = 'fixed';
+                confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-50px';
+                confetti.style.zIndex = '9999';
+                confetti.style.opacity = '0.8';
+                confetti.style.pointerEvents = 'none';
+                document.body.appendChild(confetti);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                
+                confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)` },
+                    { transform: `translate(${Math.random() * 200 - 100}px, ${window.innerHeight}px) rotate(${Math.random() * 720}deg)` }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.2, 0.5, 0.8, 1)'
+                });
+                
+                setTimeout(() => {
+                    document.body.removeChild(confetti);
+                }, animationDuration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
